@@ -81,8 +81,8 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 .dots b.on{width:22px;background:var(--red)}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;height:100%;position:relative;overflow:hidden}
-.card.enter{animation:cin .9s var(--ease) both;backface-visibility:hidden}
-@keyframes cin{from{opacity:0;transform:perspective(700px) rotateY(80deg)}}
+.card.enter{animation:cin .8s var(--ease) both}
+@keyframes cin{from{opacity:0;transform:translateX(-60px)}}
 .top{display:flex;gap:14px;align-items:center;min-width:0}
 .ico{width:62px;height:62px;border-radius:16px;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .5s var(--ease)}
 .card:hover .ico{transform:rotate(-6deg) scale(1.05)}
@@ -108,7 +108,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 
 /* aparición al bajar */
-.rv{opacity:0;transform:perspective(900px) rotateY(35deg);transform-origin:left center;transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv{opacity:0;transform:translateX(-50px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}

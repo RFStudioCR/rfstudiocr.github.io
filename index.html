@@ -81,8 +81,8 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 .dots b.on{width:22px;background:var(--red)}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;display:flex;flex-direction:column;gap:14px;height:100%;position:relative;overflow:hidden}
-.card.enter{animation:cin .6s var(--ease) both}
-@keyframes cin{from{opacity:0;transform:translateY(24px) scale(.97)}}
+.card.enter{animation:cin .9s var(--ease) both;backface-visibility:hidden}
+@keyframes cin{from{opacity:0;transform:perspective(700px) rotateY(80deg)}}
 .top{display:flex;gap:14px;align-items:center;min-width:0}
 .ico{width:62px;height:62px;border-radius:16px;flex:none;box-shadow:0 8px 22px rgba(0,0,0,.45);transition:transform .5s var(--ease)}
 .card:hover .ico{transform:rotate(-6deg) scale(1.05)}
@@ -95,7 +95,8 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 .acts{display:grid;gap:8px;margin-top:auto}
 .btn{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 15px;border-radius:14px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid var(--line);background:#1a1e25;color:var(--ink);cursor:pointer;transition:transform .18s var(--ease),filter .2s;user-select:none}
 .btn.pri{background:linear-gradient(150deg,var(--red),var(--red2));border-color:transparent;color:#fff}
-.btn:active,.tab:active,.arr:active,.mus:active{transform:scale(.96)}
+.go{animation:rebote .5s var(--ease)}
+@keyframes rebote{0%{transform:scale(1)}30%{transform:scale(.88)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 .web{margin:0;font-size:13px;color:var(--mut);text-align:center}
 .soon{display:grid;place-items:center;text-align:center;color:var(--mut);border-style:dashed;min-height:220px}
 .soon b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
@@ -107,7 +108,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:700}
 @keyframes rip{to{transform:scale(1);opacity:0}}
 
 /* aparición al bajar */
-.rv{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.rv{opacity:0;transform:perspective(900px) rotateY(35deg);transform-origin:left center;transition:opacity .9s var(--ease),transform .9s var(--ease)}
 .rv.in{opacity:1;transform:none}
 
 .how{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
@@ -125,11 +126,11 @@ footer b{color:var(--ink);font-weight:600}
 
 /* ventanas */
 dialog{border:0;padding:0;border-radius:22px;max-width:min(94vw,430px);width:100%;color:var(--ink);background:var(--card);box-shadow:0 30px 80px rgba(0,0,0,.6)}
-dialog[open]{animation:pop .45s var(--ease)}
+dialog[open]{animation:pop .6s var(--ease)}
 dialog.out{animation:popout .22s ease-in forwards}
 dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 dialog[open]::backdrop{animation:fade .4s ease}
-@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94)}}
+@keyframes pop{from{opacity:0;transform:perspective(600px) rotateX(-70deg)}}
 @keyframes popout{to{opacity:0;transform:translateY(16px) scale(.96)}}
 @keyframes fade{from{opacity:0}}
 #dlg{background:#000;max-width:min(94vw,420px)}
@@ -207,13 +208,13 @@ dialog[open]::backdrop{animation:fade .4s ease}
   <li>Toque <b>«Usar sin descargar»</b> en la app y ábrala en <b>Safari</b> (en iPhone tiene que ser Safari).</li>
   <li>Toque <b>Compartir</b> <span aria-hidden="true">⬆️</span>, el cuadrito con flecha abajo en la pantalla.</li>
   <li>Baje un poco y toque <b>Agregar a inicio</b>; luego <b>Agregar</b>, arriba a la derecha.</li>
-  <li>Busque el <b>ícono rojo</b> en su pantalla de inicio y ábrala desde ahí: se ve en pantalla completa.</li>
+  <li>Busque el <b>ícono de la app</b> en su pantalla de inicio y ábrala desde ahí: se ve en pantalla completa.</li>
  </ol>
  <ol class="steps os-and" hidden>
   <li>Toque <b>«Usar sin descargar»</b> en la app y ábrala en <b>Chrome</b>.</li>
   <li>Toque el menú <b>⋮</b> (tres puntos, arriba a la derecha).</li>
   <li>Toque <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>, y luego <b>Instalar</b> o <b>Agregar</b>.</li>
-  <li>Ábrala desde el <b>ícono rojo</b> en su pantalla de inicio: se ve en pantalla completa.</li>
+  <li>Ábrala desde el <b>ícono de la app</b> en su pantalla de inicio: se ve en pantalla completa.</li>
  </ol>
  <p class="small">Si la abre desde el navegador y no desde el ícono, se verá con la barra del navegador.</p></div>
   </div>
@@ -257,13 +258,13 @@ dialog[open]::backdrop{animation:fade .4s ease}
   <li>Toque <b>«Usar sin descargar»</b> en la app y ábrala en <b>Safari</b> (en iPhone tiene que ser Safari).</li>
   <li>Toque <b>Compartir</b> <span aria-hidden="true">⬆️</span>, el cuadrito con flecha abajo en la pantalla.</li>
   <li>Baje un poco y toque <b>Agregar a inicio</b>; luego <b>Agregar</b>, arriba a la derecha.</li>
-  <li>Busque el <b>ícono rojo</b> en su pantalla de inicio y ábrala desde ahí: se ve en pantalla completa.</li>
+  <li>Busque el <b>ícono de la app</b> en su pantalla de inicio y ábrala desde ahí: se ve en pantalla completa.</li>
  </ol>
  <ol class="steps os-and" hidden>
   <li>Toque <b>«Usar sin descargar»</b> en la app y ábrala en <b>Chrome</b>.</li>
   <li>Toque el menú <b>⋮</b> (tres puntos, arriba a la derecha).</li>
   <li>Toque <b>Instalar app</b> o <b>Agregar a la pantalla principal</b>, y luego <b>Instalar</b> o <b>Agregar</b>.</li>
-  <li>Ábrala desde el <b>ícono rojo</b> en su pantalla de inicio: se ve en pantalla completa.</li>
+  <li>Ábrala desde el <b>ícono de la app</b> en su pantalla de inicio: se ve en pantalla completa.</li>
  </ol>
  <p class="small">Si la abre desde el navegador y no desde el ícono, se verá con la barra del navegador.</p>
  <div class="acts"><a class="btn pri" id="ilink" href="#">Abrir la app</a><button class="btn" id="icopy" type="button">Copiar enlace</button></div>
@@ -348,10 +349,8 @@ const step=d=>{const car=$("car"),s=car.children[0];car.scrollBy({left:d*((s?s.o
 $("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
 
 /* toques: onda y vibración corta */
-document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.tab,.arr,.mus");if(!b)return;vib();
- const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height)*2.2,o=document.createElement("span");o.className="rip";
- o.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;
- if(getComputedStyle(b).position==="static")b.style.position="relative";b.style.overflow="hidden";b.appendChild(o);setTimeout(()=>o.remove(),650)});
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.tab,.arr,.mus,.sgb");if(!b)return;vib();
+ b.classList.remove("go");void b.offsetWidth;b.classList.add("go");setTimeout(()=>b.classList.remove("go"),520)});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.v)});
 
 /* ventanas con transición */

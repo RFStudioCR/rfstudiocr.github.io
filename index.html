@@ -374,7 +374,7 @@ addEventListener("scroll",()=>$("hdr").classList.toggle("sc",scrollY>8),{passive
 
 /* ===== Música de fondo: canciones de RF Studio, una tras otra con transición suave ===== */
 const Musica=(()=>{
- const LISTA=["savia","deep-ocean","boreal","arena","tribal","keep-going"].map(n=>"musica/"+n+".mp3");
+ const LISTA=["savia","boreal","arena","tribal","keep-going"].map(n=>"musica/"+n+".mp3");
  const VOL=.55,FADE=3;
  let ctx=null,on=false,user=false,ti=0,pausada=false,act=null,timer=0;
  const pref=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};

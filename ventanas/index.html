@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="es-CR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RF Studio · Muestras de ventanas</title><meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0e;--card:#14171d;--line:#23272f;--ink:#f4f4f5;--mut:#8b929c;--red:#ef4444;--red2:#b91c1c;--e:cubic-bezier(.22,1,.36,1);--sp:cubic-bezier(.34,1.56,.64,1)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;padding:24px 18px 60px;max-width:560px}
+h1{font-size:28px;letter-spacing:-.02em;margin:0 0 4px}.s{color:var(--mut);margin:0 0 18px;font-size:14.5px}
+.g{display:grid;gap:12px}.demo{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}.demo b{display:block}.demo small{color:var(--mut);display:block;margin-bottom:12px}
+.btn{width:100%;min-height:50px;border:0;border-radius:14px;background:linear-gradient(150deg,var(--red),var(--red2));color:#fff;font:600 16px Inter,sans-serif;cursor:pointer}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);padding:24px;width:min(90vw,380px);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(0,0,0,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+dialog[open]::backdrop{animation:fd .4s ease}@keyframes fd{from{opacity:0}}
+dialog h3{margin:0 0 6px}dialog ol{color:#c9ccd2;padding-left:20px;margin:10px 0 16px}.cl{width:100%;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#1a1e25;color:var(--ink);font:600 15px Inter,sans-serif}
+.v1[open]{animation:v1 .45s var(--e)}@keyframes v1{from{opacity:0;transform:translateY(30px) scale(.94)}}
+.v2[open]{animation:v2 .55s var(--sp)}@keyframes v2{from{opacity:0;transform:scale(.4)}}
+.v3[open]{animation:v3 .5s var(--e);margin:auto auto 0;border-radius:24px 24px 0 0;width:100%;max-width:100%}@keyframes v3{from{transform:translateY(100%)}}
+.v4[open]{animation:v4 .6s var(--e)}@keyframes v4{from{opacity:0;transform:perspective(600px) rotateX(-70deg)}}
+.v5[open]{animation:v5 .5s var(--e)}@keyframes v5{from{opacity:0;transform:translateX(110%)}}
+.v6[open]{animation:v6 .6s ease}@keyframes v6{from{opacity:0;filter:blur(18px);transform:scale(1.12)}}
+.v7[open]{animation:v7 .6s var(--sp)}@keyframes v7{from{opacity:0;transform:translateY(-120%)}}
+.v8[open]{animation:v8 .65s var(--e)}@keyframes v8{from{opacity:0;clip-path:circle(0% at 50% 50%)}to{opacity:1;clip-path:circle(150% at 50% 50%)}}
+.v9[open]{animation:v9 .6s var(--e)}@keyframes v9{from{opacity:0;transform:perspective(700px) rotateY(90deg)}}
+.v10[open]{animation:v10 .7s var(--e)}@keyframes v10{0%{opacity:0;transform:scaleX(.02) scaleY(.02)}45%{opacity:1;transform:scaleX(1) scaleY(.03)}100%{transform:scale(1)}}
+</style></head><body>
+<h1>¿Cómo se abren las ventanas?</h1><p class="s">Toque cada botón y dígame el número que le guste.</p>
+<div class="g" id="g"></div>
+<dialog id="d"><h3>Instalar en Android</h3><p class="s" style="margin:0">Así se vería la ventana de los pasos.</p>
+<ol><li>Toque «Descargar para Android».</li><li>Abra el archivo.</li><li>Toque Instalar.</li></ol><button class="cl" onclick="d.close()">Cerrar</button></dialog>
+<script>
+const V=[["Subir suave","Sube un poco y aparece."],["Pop","Sale del centro con rebote."],["Desde abajo","Sube desde el borde, como las apps del teléfono."],["Giro 3D (la actual)","Se abre girando como una puerta, hacia atrás."],["Desde el lado","Entra deslizándose desde la derecha."],["Desenfoque","Aparece de borrosa a nítida."],["Caer desde arriba","Baja desde arriba y rebota."],["Círculo","Se descubre en un círculo que crece desde el centro."],["Voltear","Gira de lado como una carta."],["Televisor","Se abre como una pantalla de televisor antigua."]];
+g.innerHTML=V.map(([n,t],i)=>`<div class="demo"><b>${i+1} · ${n}</b><small>${t}</small><button class="btn" data-v="v${i+1}">Abrir ventana</button></div>`).join('');
+addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b){d.className=b.dataset.v;d.showModal()}});
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+</script></body></html>

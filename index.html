@@ -48,7 +48,9 @@ header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 @keyframes eq{0%,100%{height:5px}50%{height:16px}}
 .mus{height:44px}.mus .t{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2;text-align:center;width:190px;overflow:hidden}
 .mus .t small{font-size:10px;font-weight:600;color:#f87171}
-.mq{width:100%;text-align:center;overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq{width:100%;text-align:center;overflow:hidden;white-space:nowrap}
+.mus.on .mq{-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mus:not(.on) .mqi b{padding-right:0}
 .mqi{display:inline-block;white-space:nowrap}.mqi b{font-weight:600;padding-right:2.5em}
 .mus.on .mqi{animation:mq 11s linear infinite}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}

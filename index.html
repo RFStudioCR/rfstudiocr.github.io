@@ -424,7 +424,7 @@ function gcOtro(o){return `<article class="gc" tabindex="0" role="button" aria-e
  <span class="cab"><b>${esc(o.nombre)}</b><span class="s">${esc(o.sub)}</span><span class="gtags">${o.tags.map(t=>`<span class="gtag">${esc(t)}</span>`).join("")}</span></span>
  <span class="mas-h">Toca para ver más</span>
  <button class="cerrar" type="button" aria-label="Cerrar">×</button>
- <div class="mas"><p class="desc">${esc(o.desc)}</p><div class="acts">${o.links.map((l,k)=>`<a class="btn${k?"":" pri"}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div></div></article>`}
+ <div class="mas"><p class="desc">${esc(o.desc)}</p><div class="acts">${o.video?`<button class="btn" data-pv="${esc(o.video)}" data-pp="${esc(o.poster||"")}">▶ Ver video</button>`:""}${o.links.map((l,k)=>`<a class="btn${k?"":" pri"}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div></div></article>`}
 const pronto=t=>`<article class="gc pronto vis" style="--i:0"><div><b>${t}</b><br>Se irán agregando aquí.</div></article>`;
 function pinta(){gk=0;
  $("tcat").textContent=filtro==="todo"?"Catálogo":TIPOS.find(t=>t[0]===filtro)[1];
@@ -462,6 +462,7 @@ function abrir(d){d.classList.remove("out");d.showModal()}
 function cerrar(d){if(!d.open)return;d.classList.add("out");setTimeout(()=>{d.close();d.classList.remove("out");if(d.id==="dlg"){const v=$("vid");v.pause();v.removeAttribute("src");v.load();Musica.reanudar()}},210)}
 document.querySelectorAll("dialog").forEach(d=>{d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-close]"))cerrar(d)});d.addEventListener("cancel",e=>{e.preventDefault();cerrar(d)})});
 $("car").addEventListener("click",e=>{
+ const pv=e.target.closest("[data-pv]");if(pv){const el=$("vid");el.poster=pv.dataset.pp||"";el.src=pv.dataset.pv;Musica.pausar();abrir($("dlg"));el.play().catch(()=>{});return}
  const v=e.target.closest("[data-video]");if(v){const a=APPS[+v.dataset.video],el=$("vid");el.poster=a.poster||"";el.src=a.video;Musica.pausar();abrir($("dlg"));el.play().catch(()=>{});return}
  const k=e.target.closest("[data-apk]");if(k){const a=APPS[+k.dataset.apk];$("aname").textContent="Instalar "+a.nombre;setTimeout(()=>abrir($("apkd")),400);return}
  const i=e.target.closest("[data-ios]");if(i){const a=APPS[+i.dataset.ios],u=new URL(a.web,location.href).href;$("iname").textContent=a.nombre+" sin descargar";os($("ios"),esAnd?"and":"ios");$("ilink").href=u;$("icopy").dataset.u=u;$("icopy").textContent="Copiar enlace";abrir($("ios"))}});

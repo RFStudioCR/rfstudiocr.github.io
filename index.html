@@ -178,7 +178,6 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .bar{height:66px}header .mark{width:46px;height:46px;border-radius:11px}header .wm{font-size:17px}
 
 /* ===== Catálogo en cuadrícula por categorías ===== */
-@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
 .gcat{display:flex;flex-direction:column;gap:6px}
 .grupo{padding:0}
 .gt{font-size:19px;font-weight:700;margin:18px 0 10px;letter-spacing:-.01em}
@@ -187,7 +186,8 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gc{position:relative;isolation:isolate;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:190px;cursor:pointer;text-align:left;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .5s,transform .6s var(--ease)}
 .gc.vis{opacity:1;transform:none}
 .gc.listo{transition:none}
-.gc::before{content:"";position:absolute;inset:-1.5px;border-radius:21.5px;z-index:-3;background:conic-gradient(from var(--ang),rgba(255,255,255,.07) 0 60%,var(--c,#ef4444) 80%,#fff 88%,rgba(255,255,255,.07) 95%);animation:gcgira 4s linear infinite;animation-delay:calc(var(--i)*-.6s)}
+.gc .borde{position:absolute;inset:-1.5px;border-radius:21.5px;overflow:hidden;z-index:-3;pointer-events:none}
+.gc .borde i{position:absolute;left:50%;top:50%;width:300%;aspect-ratio:1;margin:-150% 0 0 -150%;background:conic-gradient(rgba(255,255,255,.07) 0 60%,var(--c,#ef4444) 80%,#fff 88%,rgba(255,255,255,.07) 95%);animation:gcrota 4s linear infinite;animation-delay:calc(var(--i)*-.6s);will-change:transform}
 .gc::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-2;background:#111318}
 .gc .fondo{position:absolute;inset:0;border-radius:20px;overflow:hidden;z-index:-1;pointer-events:none}
 .gc .fv{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 70%,transparent),transparent 45%),radial-gradient(circle at 70% 70%,rgba(124,58,237,.7),transparent 45%);opacity:.5;animation:gcvivo 9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s);will-change:transform}
@@ -201,7 +201,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gc .mas{display:none}
 .gc .mas-h{font-size:12px;color:var(--mut);margin-top:auto}
 .gc.big{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:14px;cursor:default}
-.gc.big::before{animation-duration:2.2s}
+.gc.big .borde i{animation-duration:2.2s}
 .gc.big .gi{width:72px;height:72px;border-radius:18px}
 .gc.big .mas{display:flex;flex-direction:column;gap:12px;flex-basis:100%}
 .gc.big .mas-h{display:none}
@@ -211,13 +211,13 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gc .cerrar{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:20px;display:none;cursor:pointer}
 .gc.big .cerrar{display:block}
 .gc.pronto{cursor:default;border:1px dashed #3f3f46;border-radius:20px;color:var(--mut);justify-content:center;align-items:center;text-align:center}
-.gc.pronto::before,.gc.pronto::after{display:none}
+.gc.pronto::after{display:none}
 .gc.pronto b{color:var(--ink)}
-@keyframes gcgira{to{--ang:360deg}}
+@keyframes gcrota{to{transform:rotate(360deg)}}
 @keyframes gcvivo{0%{transform:translate(-10%,-6%) rotate(0deg)}100%{transform:translate(10%,8%) rotate(50deg)}}
 @keyframes gcflota{50%{transform:translateY(-6px)}}
 @media (min-width:700px){.gg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.gc.big .mas .acts{flex-direction:row;flex-wrap:wrap}.gc.big .mas .acts .btn{flex:1 1 220px}}
-@media (prefers-reduced-motion: reduce){.gc,.gc::before,.gc .fv,.gc .gi{animation:none!important;transition:none!important}.gc{opacity:1;transform:none}}
+@media (prefers-reduced-motion: reduce){.gc,.gc .borde i,.gc .fv,.gc .gi{animation:none!important;transition:none!important}.gc{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -411,7 +411,7 @@ function cardApp(a){const i=APPS.indexOf(a);return `<div class="slide"><article 
 const soon=t=>`<div class="slide"><article class="card soon"><div><div class="orb"></div><b>${t}</b>Se irán agregando aquí. ¡Vuelva pronto!</div></article></div>`;
 
 let gio=null,gk=0;
-function gcApp(a){const i=APPS.indexOf(a);return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${COLAPP[i%4]}"><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
+function gcApp(a){const i=APPS.indexOf(a);return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${COLAPP[i%4]}"><span class="borde" aria-hidden="true"><i></i></span><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
  <span class="gi"><img src="${esc(a.icono)}" alt="" width="56" height="56"></span>
  <span class="cab"><b>${esc(a.nombre)}</b><span class="s">${esc(a.sub)}</span><span class="gtags"><span class="gtag">App</span><span class="gtag">v${esc(a.version)}</span></span></span>
  <span class="mas-h">Toca para ver más</span>
@@ -419,7 +419,7 @@ function gcApp(a){const i=APPS.indexOf(a);return `<article class="gc" tabindex="
  <div class="mas"><p class="autor" style="margin:0;font-size:13px;color:var(--mut)">Por <span class="nw">Roney Fernández Arróliga</span></p><p class="desc">${esc(a.desc)}</p>${a.nota?`<p class="note">${esc(a.nota)}</p>`:""}
  <div class="acts">${a.apk?`<a class="btn pri" href="${esc(a.apk)}" download data-apk="${i}">⬇ Descargar para Android</a>`:""}${a.web?`<button class="btn" data-ios="${i}">📲 Usar sin descargar · iPhone o Android</button>`:""}${a.video?`<button class="btn" data-video="${i}">▶ Video tutorial</button>`:""}</div>
  ${a.web?`<p class="web">¿En computadora? <a href="${esc(a.web)}">Úsela en el navegador</a></p>`:""}</div></article>`}
-function gcOtro(o){return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${o.color}"><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
+function gcOtro(o){return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${o.color}"><span class="borde" aria-hidden="true"><i></i></span><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
  <span class="gi" style="background:${o.bg}">${GL[o.glifo]}</span>
  <span class="cab"><b>${esc(o.nombre)}</b><span class="s">${esc(o.sub)}</span><span class="gtags">${o.tags.map(t=>`<span class="gtag">${esc(t)}</span>`).join("")}</span></span>
  <span class="mas-h">Toca para ver más</span>

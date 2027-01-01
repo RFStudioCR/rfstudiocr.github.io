@@ -12,7 +12,9 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="icon" href="img/rf-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/rf-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>try{if(!sessionStorage.getItem("rf-bv")&&!/[?&]sinbienvenida/.test(location.search))document.documentElement.classList.add("bv-on")}catch(e){}</script>
+<link rel="stylesheet" href="bienvenida/bienvenida.css?v=1">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Pacifico&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0b0e;--card:#14171d;--line:#23272f;--ink:#f4f4f5;--mut:#8b929c;--red:#ef4444;--red2:#b91c1c;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -177,6 +179,29 @@ dialog[open]::backdrop{animation:fade .4s ease}
 </style>
 </head>
 <body>
+<div id="bv" role="dialog" aria-modal="true" aria-label="Bienvenida a RF Studio">
+<main id="bv-main">
+<canvas id="bv-cv" aria-label="Fondo interactivo: toca o arrastra el dedo"></canvas>
+<div id="bv-extra"></div>
+<p class="pista" id="bv-pista"></p>
+<section class="panel" id="bv-pan">
+<div class="marca" id="bv-marca"><span class="lg"></span>RF STUDIO</div>
+<h1 id="bv-t1">Hola.</h1>
+<p id="bv-t2">Antes de pasar, ¿cómo te llamas?</p>
+<form id="bv-fm" autocomplete="off">
+<label for="nom" style="position:absolute;width:1px;height:1px;overflow:hidden">Tu nombre</label>
+<input id="bv-nom" maxlength="24" placeholder="¿Cómo te llamas?" autocomplete="name">
+<button class="entrar" type="submit">ENTRAR</button>
+</form>
+</section>
+<section class="hola" id="bv-hola" hidden>
+<div class="marca"><span class="lg"></span>RF STUDIO</div>
+<p class="k" id="bv-hk">Bienvenido</p>
+<h2 id="bv-hn"></h2>
+<div><button type="button" class="pasar" id="bv-pasar">Pasar adelante →</button></div>
+</section>
+</main>
+</div>
 <div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header id="hdr"><div class="wrap bar">
@@ -409,15 +434,16 @@ const Musica=(()=>{
  function set(v){on=v;ui();v?arrancar():parar()}
  pistas.forEach(p=>p.a.addEventListener("ended",()=>{if(on&&p===act)tocar(ti+1)}));
  $("mus").addEventListener("click",e=>{e.stopPropagation();user=true;save("rf-musica",on?"no":"si");set(!on)});
- const primero=e=>{if(user)return;user=true;if(pref("rf-musica")!=="no"&&!e.target.closest("#mus"))set(true)};
- addEventListener("pointerdown",primero,{once:true,capture:true});
+ const primero=e=>{if(user)return;if(e.target.closest&&e.target.closest("#bv"))return;user=true;removeEventListener("pointerdown",primero,true);if(pref("rf-musica")!=="no"&&!e.target.closest("#mus"))set(true)};
+ addEventListener("pointerdown",primero,true);
  document.addEventListener("visibilitychange",()=>{if(!act)return;if(document.hidden)act.a.pause();else if(on)act.a.play().catch(()=>{})});
  ui();
- return{pausar(){if(on){pausada=true;set(false)}},reanudar(){if(pausada){pausada=false;set(true)}}};
+ return{encender(){user=true;removeEventListener("pointerdown",primero,true);if(pref("rf-musica")!=="no"&&!on)set(true)},pausar(){if(on){pausada=true;set(false)}},reanudar(){if(pausada){pausada=false;set(true)}}};
 })();
 
 $("anio").textContent=new Date().getFullYear();
 tabs();pinta();
 </script>
+<script src="bienvenida/bienvenida.js?v=1"></script>
 </body>
 </html>

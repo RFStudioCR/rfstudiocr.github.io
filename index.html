@@ -428,7 +428,8 @@ function gcOtro(o){return `<article class="gc" tabindex="0" role="button" aria-e
 const pronto=t=>`<article class="gc pronto vis" style="--i:0"><div><b>${t}</b><br>Se irán agregando aquí.</div></article>`;
 function pinta(){gk=0;
  $("tcat").textContent=filtro==="todo"?"Catálogo":TIPOS.find(t=>t[0]===filtro)[1];
- const h=TIPOS.slice(1).filter(([v])=>filtro==="todo"||filtro===v).map(([v,t])=>{
+ const cuenta=v=>APPS.filter(a=>a.tipo===v).length+OTROS.filter(o=>o.tipo===v).length;
+ const h=TIPOS.slice(1).filter(([v])=>filtro==="todo"||filtro===v).sort((x,y)=>(cuenta(x[0])?0:1)-(cuenta(y[0])?0:1)).map(([v,t])=>{
   const L=APPS.filter(a=>a.tipo===v).map(gcApp).concat(OTROS.filter(o=>o.tipo===v).map(gcOtro));
   return `<div class="grupo">${filtro==="todo"?`<h3 class="gt">${t}</h3>`:""}<div class="gg">${L.length?L.join(""):pronto("Pronto: "+t)}</div></div>`}).join("");
  const car=$("car");car.innerHTML=h;

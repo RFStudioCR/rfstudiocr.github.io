@@ -194,6 +194,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gc .gi{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.4);animation:gcflota 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
 .gc .gi img{width:100%;height:100%;object-fit:cover;display:block}
 .gc .gi.gi-logo{border-radius:50%!important;background:none;box-shadow:0 10px 22px rgba(0,0,0,.45)}.gc .gi.gi-logo img{object-fit:contain}
+.gc .gi.gi-pd{background:none;box-shadow:0 0 0 1px #2a2e36,0 10px 22px rgba(0,0,0,.45)}.gc .gi.gi-pd img{width:100%;height:100%;border-radius:inherit}
 .gc .cab{display:flex;flex-direction:column;gap:6px;flex:1}
 .gc .cab b{font-size:16px;line-height:1.25}
 .gc .cab .s{font-size:13px;color:#e4e4e7;line-height:1.35}
@@ -381,8 +382,8 @@ const TIPOS=[["todo","Todo"],["apps","Apps"],["juegos","Juegos"],["ticodato","Ti
 const GL={papel:'<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>',nube:'<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',play:'<svg viewBox="0 0 24 24" width="50%" height="50%" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'};
 const OTROS=[
  {id:"td",tipo:"ticodato",nombre:"Tico Dato",sub:"@ticodato en YouTube y TikTok",desc:"Canal de Tico Dato en YouTube y TikTok.",icono:"img/ticodato.png",color:"#f5a623",tags:["YouTube","TikTok"],links:[["Ver en YouTube","https://youtube.com/@ticodato"],["Ver en TikTok","https://www.tiktok.com/@ticodato"]]},
- {id:"lb",tipo:"digitales",nombre:"Letra bonita",sub:"Producto Digital",desc:"Abre su página para ver qué incluye, el precio y cómo comprarlo.",glifo:"papel",bg:"linear-gradient(135deg,#22c55e,#0e7490)",color:"#22c55e",tags:["Producto Digital"],links:[["Ver producto","https://letra-bonita-caminito.lovable.app/"]]},
- {id:"cc",tipo:"digitales",nombre:"Corazón en calma",sub:"Producto Digital",desc:"Abre su página para ver qué incluye, el precio y cómo comprarlo.",glifo:"nube",bg:"linear-gradient(135deg,#f472b6,#4c1d95)",color:"#f472b6",tags:["Producto Digital"],links:[["Ver producto","https://corazon-en-calma.lovable.app/"]]}
+ {id:"lb",tipo:"digitales",nombre:"Letra bonita",sub:"Producto Digital",desc:"Abre su página para ver qué incluye, el precio y cómo comprarlo.",icono:"img/producto-digital.svg",color:"#ef4444",tags:["Producto Digital"],links:[["Ver producto","https://letra-bonita-caminito.lovable.app/"]]},
+ {id:"cc",tipo:"digitales",nombre:"Corazón en calma",sub:"Producto Digital",desc:"Abre su página para ver qué incluye, el precio y cómo comprarlo.",icono:"img/producto-digital.svg",color:"#ef4444",tags:["Producto Digital"],links:[["Ver producto","https://corazon-en-calma.lovable.app/"]]}
 ];
 const COLAPP=["#84cc16","#ef4444","#f59e0b","#a855f7"];
 const $=id=>document.getElementById(id);
@@ -420,7 +421,7 @@ function gcApp(a){const i=APPS.indexOf(a);return `<article class="gc" tabindex="
  <div class="acts">${a.apk?`<a class="btn pri" href="${esc(a.apk)}" download data-apk="${i}">⬇ Descargar para Android</a>`:""}${a.web?`<button class="btn" data-ios="${i}">📲 Usar sin descargar · iPhone o Android</button>`:""}${a.video?`<button class="btn" data-video="${i}">▶ Video tutorial</button>`:""}</div>
  ${a.web?`<p class="web">¿En computadora? <a href="${esc(a.web)}">Úsela en el navegador</a></p>`:""}</div></article>`}
 function gcOtro(o){return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${o.color}"><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
- ${o.icono?`<span class="gi gi-logo"><img src="${esc(o.icono)}" alt="" width="56" height="56"></span>`:`<span class="gi" style="background:${o.bg}">${GL[o.glifo]}</span>`}
+ ${o.icono?`<span class="gi${o.tipo==="ticodato"?" gi-logo":" gi-pd"}"><img src="${esc(o.icono)}" alt="" width="56" height="56"></span>`:`<span class="gi" style="background:${o.bg}">${GL[o.glifo]}</span>`}
  <span class="cab"><b>${esc(o.nombre)}</b><span class="s">${esc(o.sub)}</span><span class="gtags">${o.tags.map(t=>`<span class="gtag">${esc(t)}</span>`).join("")}</span></span>
  <span class="mas-h">Toca para ver más</span>
  <button class="cerrar" type="button" aria-label="Cerrar">×</button>

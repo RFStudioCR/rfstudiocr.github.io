@@ -72,13 +72,12 @@ header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 @keyframes up{to{opacity:1;transform:none}}
 
 /* filtros con indicador que se desliza */
-.tabs{position:relative;display:inline-flex;gap:2px;margin:30px 0 0;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(20,23,29,.7);max-width:100%;overflow-x:auto;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tabs .ind{position:absolute;top:0;left:0;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease),height .45s var(--ease);z-index:0}
-@media (max-width:700px){.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;border-radius:22px;overflow:visible;width:100%}.tabs .tab{padding:9px 14px}}
-@media (max-width:400px){.tabs .tab{padding:9px 9px;font-size:14px}}
-.tab{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:600 14.5px Inter,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .35s}
-.tab[aria-pressed=true]{color:var(--bg)}
+.tabs{position:relative;display:grid;grid-template-columns:repeat(5,1fr);margin:30px 0 0;width:100%;max-width:560px;border-bottom:1px solid var(--line)}
+.tabs .ind{position:absolute;left:0;bottom:-1px;height:3px;border-radius:3px;background:var(--red,#ef4444);transition:transform .45s var(--ease),width .45s var(--ease);z-index:0}
+.tab{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:600 11.5px/1.15 Inter,sans-serif;padding:10px 2px 12px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:color .35s;-webkit-tap-highlight-color:transparent}
+.tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:color .35s}
+.tab[aria-pressed=true]{color:#f4f4f5}.tab[aria-pressed=true] svg{color:#ef4444}
+@media (min-width:701px){.tab{font-size:14px}.tab svg{width:26px;height:26px}}
 
 /* carrusel */
 section{padding:24px 0}
@@ -382,6 +381,7 @@ const APPS=[
   apk:"descargas/mis-extras-offsite.apk",web:"https://misextras.github.io/",video:"videos/mis-extras-offsite.mp4",poster:"videos/mis-extras-offsite.jpg"}
 ];
 const TIPOS=[["todo","Todo"],["apps","Apps"],["juegos","Juegos"],["ticodato","Tico Dato"],["digitales","Productos Digitales"]];
+const TICO={todo:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',apps:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/>',juegos:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 11v3M5.5 12.5h3M15 12h.01M18 13.5h.01"/>',ticodato:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.8.8 1 1.6 1 2.5h6c0-.9.2-1.7 1-2.5A6 6 0 0 0 12 3z"/>',digitales:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/>'};
 const GL={papel:'<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>',nube:'<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',play:'<svg viewBox="0 0 24 24" width="50%" height="50%" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'};
 const OTROS=[
  {id:"td",tipo:"ticodato",nombre:"Tico Dato",sub:"@ticodato en YouTube y TikTok",desc:"Canal de Tico Dato en YouTube y TikTok.",icono:"img/ticodato.png",color:"#f5a623",tags:["YouTube","TikTok"],links:[["Ver en YouTube","https://youtube.com/@ticodato"],["Ver en TikTok","https://www.tiktok.com/@ticodato"]]},
@@ -395,10 +395,10 @@ const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
 let filtro="todo";
 
 function tabs(){
- $("tabs").innerHTML='<span class="ind" id="ind"></span>'+TIPOS.map(([v,t])=>`<button class="tab" data-v="${v}" aria-pressed="${v===filtro}">${t}</button>`).join("");
+ $("tabs").innerHTML='<span class="ind" id="ind"></span>'+TIPOS.map(([v,t])=>`<button class="tab" data-v="${v}" aria-pressed="${v===filtro}"><svg viewBox="0 0 24 24" aria-hidden="true">${TICO[v]}</svg><span>${t}</span></button>`).join("");
  requestAnimationFrame(moveInd);
 }
-function moveInd(){const b=$("tabs").querySelector('[aria-pressed=true]');if(!b)return;const i=$("ind");i.style.width=b.offsetWidth+"px";i.style.height=b.offsetHeight+"px";i.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+function moveInd(){const b=$("tabs").querySelector('[aria-pressed=true]');if(!b)return;const i=$("ind"),w=Math.max(24,b.offsetWidth-28);i.style.width=w+"px";i.style.transform=`translateX(${b.offsetLeft+(b.offsetWidth-w)/2}px)`}
 function setTab(v){filtro=v;$("tabs").querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.v===v));if(b.dataset.v===v&&b.parentNode.scrollWidth>b.parentNode.clientWidth+2)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});moveInd();pinta()}
 
 function cardApp(a){const i=APPS.indexOf(a);return `<div class="slide"><article class="card">

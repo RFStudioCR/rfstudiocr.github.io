@@ -405,7 +405,7 @@ const Musica=(()=>{
  function arrancar(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx)ctx.resume();
   if(act&&act.a.src){act.a.play().catch(()=>{});vol(act,VOL,1.2)}else tocar(ti);vigilar()}
  function parar(){if(!act)return;const p=act;vol(p,0,.6);setTimeout(()=>{if(!on)p.a.pause()},700)}
- function ui(){$("mus").classList.toggle("on",on);$("mus").setAttribute("aria-pressed",String(on));const n=CANC[ti][1]+" · by "+AUTOR;$("mus1").textContent=on?"Ahora suena":"Música";$("mus2").innerHTML=on?"<b>"+n+"</b><b>"+n+"</b>":"<b>Toque para oír</b>";$("mus").setAttribute("aria-label",on?"Ahora suena "+n+". Toque para apagar":"Música apagada. Toque para escuchar "+n)}
+ function ui(){$("mus").classList.toggle("on",on);$("mus").setAttribute("aria-pressed",String(on));const n=CANC[ti][1]+" · By "+AUTOR;$("mus1").textContent=on?"Ahora suena":"Música";$("mus2").innerHTML=on?"<b>"+n+"</b><b>"+n+"</b>":"<b>Toque para oír</b>";$("mus").setAttribute("aria-label",on?"Ahora suena "+n+". Toque para apagar":"Música apagada. Toque para escuchar "+n)}
  function set(v){on=v;ui();v?arrancar():parar()}
  pistas.forEach(p=>p.a.addEventListener("ended",()=>{if(on&&p===act)tocar(ti+1)}));
  $("mus").addEventListener("click",e=>{e.stopPropagation();user=true;save("rf-musica",on?"no":"si");set(!on)});

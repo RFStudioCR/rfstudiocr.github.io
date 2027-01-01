@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="img/rf-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <script>try{if(!sessionStorage.getItem("rf-bv")&&!/[?&]sinbienvenida/.test(location.search))document.documentElement.classList.add("bv-on")}catch(e){}</script>
-<link rel="stylesheet" href="bienvenida/bienvenida.css?v=1">
+<link rel="stylesheet" href="bienvenida/bienvenida.css?v=2">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Pacifico&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0b0e;--card:#14171d;--line:#23272f;--ink:#f4f4f5;--mut:#8b929c;--red:#ef4444;--red2:#b91c1c;--ease:cubic-bezier(.22,1,.36,1)}
@@ -419,9 +419,11 @@ const Musica=(()=>{
  const pistas=[0,1].map(()=>{const a=new Audio();a.preload="none";a.playsInline=true;a.crossOrigin="anonymous";return{a,g:null}});
  function conectar(p){if(p.g||!ctx)return;try{const s=ctx.createMediaElementSource(p.a);p.g=ctx.createGain();p.g.gain.value=0;s.connect(p.g);p.g.connect(ctx.destination)}catch(e){}}
  function vol(p,v,t){if(p.g){const g=p.g.gain,n=ctx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+t)}else p.a.volume=v}
+ let rapido=false;
+ function precargar(){const p=pistas[0];if(!p.a.getAttribute("src")){p.a.preload="auto";p.a.src=LISTA[ti];p.a.load()}}
  function tocar(i){ti=(i+LISTA.length)%LISTA.length;save("rf-cancion",ti);ui();
   const p=pistas.find(x=>x!==act)||pistas[0],viejo=act;act=p;conectar(p);
-  p.a.src=LISTA[ti];p.a.currentTime=0;if(!p.g)p.a.volume=0;p.a.play().catch(()=>{});vol(p,VOL,FADE);
+  if(p.a.getAttribute("src")!==LISTA[ti])p.a.src=LISTA[ti];p.a.currentTime=rapido?.9:0;if(!p.g)p.a.volume=0;p.a.play().catch(()=>{});vol(p,VOL,rapido?.4:FADE);rapido=false;
   if(viejo){vol(viejo,0,FADE);setTimeout(()=>{if(viejo!==act)viejo.a.pause()},FADE*1000+200)}
   // precargar la siguiente
   const sig=new Audio();sig.preload="auto";sig.src=LISTA[(ti+1)%LISTA.length];
@@ -438,12 +440,12 @@ const Musica=(()=>{
  addEventListener("pointerdown",primero,true);
  document.addEventListener("visibilitychange",()=>{if(!act)return;if(document.hidden)act.a.pause();else if(on)act.a.play().catch(()=>{})});
  ui();
- return{encender(){user=true;removeEventListener("pointerdown",primero,true);if(pref("rf-musica")!=="no"&&!on)set(true)},pausar(){if(on){pausada=true;set(false)}},reanudar(){if(pausada){pausada=false;set(true)}}};
+ return{precargar,encender(){user=true;rapido=true;removeEventListener("pointerdown",primero,true);if(pref("rf-musica")!=="no"&&!on)set(true)},pausar(){if(on){pausada=true;set(false)}},reanudar(){if(pausada){pausada=false;set(true)}}};
 })();
 
 $("anio").textContent=new Date().getFullYear();
 tabs();pinta();
 </script>
-<script src="bienvenida/bienvenida.js?v=1"></script>
+<script src="bienvenida/bienvenida.js?v=2"></script>
 </body>
 </html>

@@ -548,7 +548,7 @@ function bvEntro(n,esc,d){ls.set('rf-bv-n',n);try{sessionStorage.setItem('rf-bv'
 function bvCerrar(){if(cerrando)return;cerrando=true;clearTimeout(tCierre);const el=document.getElementById('bv');el.classList.add('bv-out');
  setTimeout(()=>{vivo=false;if(S&&S.salir)S.salir();document.documentElement.classList.remove('bv-on');el.remove();setTimeout(()=>{try{A.c&&A.c.close()}catch(e){}},2500)},700)}
 function start(){const k=parseInt(ls.get('rf-bv-i'),10),i=isNaN(k)?Math.floor(Math.random()*ESC.length):(k+1)%ESC.length;ls.set('rf-bv-i',i);
- nombre=inp.value=ls.get('rf-bv-n')||'';tam();activar(i);requestAnimationFrame(loop);
+ nombre=inp.value=ls.get('rf-bv-n')||'';try{Musica.precargar()}catch(e){}tam();activar(i);requestAnimationFrame(loop);
  if(document.fonts)Promise.all(['20px Pacifico','20px "Special Elite"','700 20px "Space Grotesk"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{if(S.resize)S.resize()})}
 if(document.documentElement.classList.contains('bv-on'))start();else{const el=document.getElementById('bv');if(el)el.remove()}
 

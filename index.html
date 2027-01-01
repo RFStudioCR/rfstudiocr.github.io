@@ -176,6 +176,47 @@ dialog[open]::backdrop{animation:fade .4s ease}
 @media(max-width:560px){.autorc{flex-direction:column;align-items:flex-start}.hero{padding-top:44px}.arrows{display:none}.mus .t{width:104px}.mus{padding:0 14px;gap:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up,.rv{opacity:1;transform:none}}
 .bar{height:66px}header .mark{width:46px;height:46px;border-radius:11px}header .wm{font-size:17px}
+
+/* ===== Catálogo en cuadrícula por categorías ===== */
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.gcat{display:flex;flex-direction:column;gap:6px}
+.grupo{padding:0}
+.gt{font-size:19px;font-weight:700;margin:18px 0 10px;letter-spacing:-.01em}
+.grupo:first-child .gt{margin-top:0}
+.gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.gc{position:relative;isolation:isolate;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:190px;cursor:pointer;text-align:left;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .5s,transform .6s var(--ease)}
+.gc.vis{opacity:1;transform:none}
+.gc::before{content:"";position:absolute;inset:-1.5px;border-radius:21.5px;z-index:-3;background:conic-gradient(from var(--ang),rgba(255,255,255,.07) 0 60%,var(--c,#ef4444) 80%,#fff 88%,rgba(255,255,255,.07) 95%);animation:gcgira 4s linear infinite;animation-delay:calc(var(--i)*-.6s)}
+.gc::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-2;background:#111318}
+.gc .fondo{position:absolute;inset:0;border-radius:20px;overflow:hidden;z-index:-1;pointer-events:none}
+.gc .fv{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,var(--c),transparent 60%),radial-gradient(circle at 70% 70%,#7c3aed,transparent 55%);filter:blur(30px);opacity:.45;animation:gcvivo 9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s)}
+.gc .gi{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.4);animation:gcflota 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
+.gc .gi img{width:100%;height:100%;object-fit:cover;display:block}
+.gc .cab{display:flex;flex-direction:column;gap:6px;flex:1}
+.gc .cab b{font-size:16px;line-height:1.25}
+.gc .cab .s{font-size:13px;color:#e4e4e7;line-height:1.35}
+.gtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.gtag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.35);color:#e4e4e7;white-space:nowrap}
+.gc .mas{display:none}
+.gc .mas-h{font-size:12px;color:var(--mut);margin-top:auto}
+.gc.big{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:14px;cursor:default}
+.gc.big::before{animation-duration:2.2s}
+.gc.big .gi{width:72px;height:72px;border-radius:18px}
+.gc.big .mas{display:flex;flex-direction:column;gap:12px;flex-basis:100%}
+.gc.big .mas-h{display:none}
+.gc .mas .desc{margin:0;font-size:15px;color:#e4e4e7}
+.gc .mas .note{margin:0}
+.gc .mas .acts{display:flex;flex-direction:column;gap:8px}
+.gc .cerrar{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:20px;display:none;cursor:pointer}
+.gc.big .cerrar{display:block}
+.gc.pronto{cursor:default;border:1px dashed #3f3f46;border-radius:20px;color:var(--mut);justify-content:center;align-items:center;text-align:center}
+.gc.pronto::before,.gc.pronto::after{display:none}
+.gc.pronto b{color:var(--ink)}
+@keyframes gcgira{to{--ang:360deg}}
+@keyframes gcvivo{0%{transform:translate(-10%,-6%) rotate(0deg)}100%{transform:translate(10%,8%) rotate(50deg)}}
+@keyframes gcflota{50%{transform:translateY(-6px)}}
+@media (min-width:700px){.gg{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.gc.big .mas .acts{flex-direction:row;flex-wrap:wrap}.gc.big .mas .acts .btn{flex:1 1 220px}}
+@media (prefers-reduced-motion: reduce){.gc,.gc::before,.gc .fv,.gc .gi{animation:none!important;transition:none!important}.gc{opacity:1;transform:none}}
 </style>
 </head>
 <body>
@@ -214,15 +255,14 @@ dialog[open]::backdrop{animation:fade .4s ease}
 <div class="hero"><div class="wrap">
  <p class="by up"><span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span><span>By <b class="nw">Roney Fernández Arróliga</b></span></p>
  <h1 class="up" style="animation-delay:.08s">Trabaje. Organícese. <em>Diviértase.</em></h1>
- <p class="lead up" style="animation-delay:.16s">Apps, juegos y utilidades de RF Studio.<br><span class="nw">Para Android o iOS.</span></p>
+ <p class="lead up" style="animation-delay:.16s">Apps, juegos, Tico Dato y productos digitales de RF Studio.<br><span class="nw">Para Android o iOS.</span></p>
  <div class="tabs up" id="tabs" role="group" aria-label="Filtrar" style="animation-delay:.24s"><span class="ind" id="ind"></span></div>
 </div></div>
 
 <main class="wrap">
  <section id="catalogo" class="rv">
-  <div class="sh"><h2 id="tcat">Catálogo</h2><div class="arrows"><button class="arr" id="prev" aria-label="Anterior">←</button><button class="arr" id="next" aria-label="Siguiente">→</button></div></div>
-  <div class="car" id="car"></div>
-  <div class="dots" id="dots"></div>
+  <div class="sh"><h2 id="tcat">Catálogo</h2></div>
+  <div class="gcat" id="car"></div>
  </section>
 
  <section id="instalar" class="rv">
@@ -336,7 +376,14 @@ const APPS=[
   nota:"La revisión de la boleta se activa con un código; las instrucciones vienen dentro de la app.",
   apk:"descargas/mis-extras-offsite.apk",web:"https://misextras.github.io/",video:"videos/mis-extras-offsite.mp4",poster:"videos/mis-extras-offsite.jpg"}
 ];
-const TIPOS=[["todo","Todo"],["apps","Apps"],["juegos","Juegos"],["utilidades","Utilidades"]];
+const TIPOS=[["todo","Todo"],["apps","Apps"],["juegos","Juegos"],["ticodato","Tico Dato"],["digitales","Productos digitales"]];
+const GL={papel:'<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg>',nube:'<svg viewBox="0 0 24 24" width="55%" height="55%" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A6 6 0 0 1 18 9a4.5 4.5 0 0 1-.5 9z"/><path d="M12 11v6M9.5 14.5 12 17l2.5-2.5"/></svg>',play:'<svg viewBox="0 0 24 24" width="50%" height="50%" fill="#fff" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>'};
+const OTROS=[
+ {id:"td",tipo:"ticodato",nombre:"Tico Dato",sub:"@ticodato en YouTube y TikTok",desc:"Canal de Tico Dato en YouTube y TikTok.",glifo:"play",bg:"linear-gradient(135deg,#ef4444,#1d4ed8)",color:"#3b82f6",tags:["YouTube","TikTok"],links:[["Ver en YouTube","https://youtube.com/@ticodato"],["Ver en TikTok","https://www.tiktok.com/@ticodato"]]},
+ {id:"lb",tipo:"digitales",nombre:"Letra bonita",sub:"Producto digital",desc:"Abre su página para ver qué incluye, el precio y cómo comprarlo.",glifo:"papel",bg:"linear-gradient(135deg,#22c55e,#0e7490)",color:"#22c55e",tags:["Producto digital"],links:[["Ver producto","https://letra-bonita-caminito.lovable.app/"]]},
+ {id:"cc",tipo:"digitales",nombre:"Corazón en calma",sub:"Producto digital",desc:"Abre su página para ver qué incluye, el precio y cómo comprarlo.",glifo:"nube",bg:"linear-gradient(135deg,#f472b6,#4c1d95)",color:"#f472b6",tags:["Producto digital"],links:[["Ver producto","https://corazon-en-calma.lovable.app/"]]}
+];
+const COLAPP=["#84cc16","#ef4444","#f59e0b","#a855f7"];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const vib=()=>{try{navigator.vibrate&&navigator.vibrate(8)}catch(e){}};
@@ -347,7 +394,7 @@ function tabs(){
  requestAnimationFrame(moveInd);
 }
 function moveInd(){const b=$("tabs").querySelector('[aria-pressed=true]');if(!b)return;const i=$("ind");i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}
-function setTab(v){filtro=v;$("tabs").querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.v===v)));moveInd();pinta()}
+function setTab(v){filtro=v;$("tabs").querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.v===v));if(b.dataset.v===v)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});moveInd();pinta()}
 
 function cardApp(a){const i=APPS.indexOf(a);return `<div class="slide"><article class="card">
  <div class="top"><img class="ico" src="${esc(a.icono)}" alt="" width="62" height="62"><div><p class="name">${esc(a.nombre)}</p><p class="meta">${esc(a.sub)} · v${esc(a.version)}</p><p class="autor">Por <span class="nw">Roney Fernández Arróliga</span></p></div></div>
@@ -362,31 +409,49 @@ function cardApp(a){const i=APPS.indexOf(a);return `<div class="slide"><article 
 </article></div>`}
 const soon=t=>`<div class="slide"><article class="card soon"><div><div class="orb"></div><b>${t}</b>Se irán agregando aquí. ¡Vuelva pronto!</div></article></div>`;
 
-function pinta(){
+let gio=null,gk=0;
+function gcApp(a){const i=APPS.indexOf(a);return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${COLAPP[i%4]}"><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
+ <span class="gi"><img src="${esc(a.icono)}" alt="" width="56" height="56"></span>
+ <span class="cab"><b>${esc(a.nombre)}</b><span class="s">${esc(a.sub)}</span><span class="gtags"><span class="gtag">App</span><span class="gtag">v${esc(a.version)}</span></span></span>
+ <span class="mas-h">Toca para ver más</span>
+ <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+ <div class="mas"><p class="autor" style="margin:0;font-size:13px;color:var(--mut)">Por <span class="nw">Roney Fernández Arróliga</span></p><p class="desc">${esc(a.desc)}</p>${a.nota?`<p class="note">${esc(a.nota)}</p>`:""}
+ <div class="acts">${a.apk?`<a class="btn pri" href="${esc(a.apk)}" download data-apk="${i}">⬇ Descargar para Android</a>`:""}${a.web?`<button class="btn" data-ios="${i}">📲 Usar sin descargar · iPhone o Android</button>`:""}${a.video?`<button class="btn" data-video="${i}">▶ Video tutorial</button>`:""}</div>
+ ${a.web?`<p class="web">¿En computadora? <a href="${esc(a.web)}">Úsela en el navegador</a></p>`:""}</div></article>`}
+function gcOtro(o){return `<article class="gc" tabindex="0" role="button" aria-expanded="false" data-exp style="--i:${gk++};--c:${o.color}"><span class="fondo" aria-hidden="true"><span class="fv"></span></span>
+ <span class="gi" style="background:${o.bg}">${GL[o.glifo]}</span>
+ <span class="cab"><b>${esc(o.nombre)}</b><span class="s">${esc(o.sub)}</span><span class="gtags">${o.tags.map(t=>`<span class="gtag">${esc(t)}</span>`).join("")}</span></span>
+ <span class="mas-h">Toca para ver más</span>
+ <button class="cerrar" type="button" aria-label="Cerrar">×</button>
+ <div class="mas"><p class="desc">${esc(o.desc)}</p><div class="acts">${o.links.map((l,k)=>`<a class="btn${k?"":" pri"}" href="${esc(l[1])}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join("")}</div></div></article>`}
+const pronto=t=>`<article class="gc pronto vis" style="--i:0"><div><b>${t}</b><br>Se irán agregando aquí.</div></article>`;
+function pinta(){gk=0;
  $("tcat").textContent=filtro==="todo"?"Catálogo":TIPOS.find(t=>t[0]===filtro)[1];
- const L=APPS.filter(a=>filtro==="todo"||a.tipo===filtro);
- let h=L.map(cardApp).join("");
- if(filtro==="todo")h+=soon("Pronto: juegos y utilidades");else if(!L.length)h+=soon(`Pronto: ${filtro}`);
- const car=$("car");car.innerHTML=h;car.scrollLeft=0;
- car.querySelectorAll(".card").forEach((c,k)=>{c.classList.add("enter");c.style.animationDelay=k*70+"ms"});
- $("dots").innerHTML=[...car.children].map(()=>"<b></b>").join("");
- requestAnimationFrame(onScroll);
+ const h=TIPOS.slice(1).filter(([v])=>filtro==="todo"||filtro===v).map(([v,t])=>{
+  const L=APPS.filter(a=>a.tipo===v).map(gcApp).concat(OTROS.filter(o=>o.tipo===v).map(gcOtro));
+  return `<div class="grupo">${filtro==="todo"?`<h3 class="gt">${t}</h3>`:""}<div class="gg">${L.length?L.join(""):pronto("Pronto: "+t.toLowerCase())}</div></div>`}).join("");
+ const car=$("car");car.innerHTML=h;
+ if(gio)gio.disconnect();
+ const cs=car.querySelectorAll(".gc:not(.vis)");
+ if(!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("vis"));return}
+ gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,k=+el.style.getPropertyValue("--i");setTimeout(()=>el.classList.add("vis"),(k%4)*110);gio.unobserve(el)}}),{threshold:.12});
+ cs.forEach(c=>gio.observe(c));
 }
+function gflip(run){const car=$("car"),els=[...car.querySelectorAll(".gc")],a=new Map(els.map(el=>[el,el.getBoundingClientRect()]));run();
+ if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+ els.forEach(el=>{const p=a.get(el),q=el.getBoundingClientRect(),dx=p.left-q.left,dy=p.top-q.top;if(dx||dy)el.animate([{transform:`translate(${dx}px,${dy}px)`},{transform:"none"}],{duration:420,easing:"cubic-bezier(.2,.8,.2,1)"})})}
+function expande(x,forzar){gflip(()=>{const on=forzar!==undefined?forzar:!x.classList.contains("big");$("car").querySelectorAll(".gc.big").forEach(b=>{b.classList.remove("big");b.setAttribute("aria-expanded","false")});if(on){x.classList.add("big");x.setAttribute("aria-expanded","true")}});
+ if(x.classList.contains("big"))setTimeout(()=>{const r=x.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight)x.scrollIntoView({behavior:"smooth",block:"nearest"})},430)}
+$("car").addEventListener("click",e=>{const x=e.target.closest(".gc[data-exp]");if(!x)return;
+ if(e.target.closest(".cerrar")){expande(x,false);return}
+ if(e.target.closest("a,button,.mas"))return;
+ if(!x.classList.contains("big"))expande(x,true)});
+$("car").addEventListener("keydown",e=>{if(e.key!=="Enter"&&e.key!==" ")return;const x=e.target;if(x.classList&&x.classList.contains("gc")&&x.dataset.exp!==undefined){e.preventDefault();expande(x)}});
 
-/* carrusel: tarjetas que se agrandan al centro, puntos y flechas */
-let raf=0;
-function onScroll(){raf=0;const car=$("car"),r=car.getBoundingClientRect(),cx=r.left+r.width/2;let best=0,bd=1e9;
- [...car.children].forEach((s,k)=>{const b=s.getBoundingClientRect(),d=Math.abs(b.left+b.width/2-cx);if(d<bd){bd=d;best=k}
-  if(innerWidth<900){const f=Math.min(1,d/(b.width||1));s.style.transform=`scale(${1-f*.06})`;s.style.opacity=String(1-f*.35)}else{s.style.transform="";s.style.opacity=""}});
- [...$("dots").children].forEach((d,k)=>d.classList.toggle("on",k===best));
- $("prev").disabled=car.scrollLeft<4;$("next").disabled=car.scrollLeft+car.clientWidth>=car.scrollWidth-4}
-$("car").addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(onScroll)},{passive:true});
-addEventListener("resize",()=>{moveInd();onScroll()});
-const step=d=>{const car=$("car"),s=car.children[0];car.scrollBy({left:d*((s?s.offsetWidth:300)+16),behavior:"smooth"})};
-$("prev").onclick=()=>step(-1);$("next").onclick=()=>step(1);
+addEventListener("resize",()=>moveInd());
 
 /* toques: onda y vibración corta */
-document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.tab,.arr,.mus,.sgb");if(!b)return;vib();
+document.addEventListener("pointerdown",e=>{const b=e.target.closest(".btn,.tab,.mus,.sgb");if(!b)return;vib();
  b.classList.remove("go");void b.offsetWidth;b.classList.add("go");setTimeout(()=>b.classList.remove("go"),520)});
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setTab(b.dataset.v)});
 

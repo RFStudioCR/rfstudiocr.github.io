@@ -186,10 +186,11 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
 .gc{position:relative;isolation:isolate;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:190px;cursor:pointer;text-align:left;opacity:0;transform:translateY(26px) scale(.96);transition:opacity .5s,transform .6s var(--ease)}
 .gc.vis{opacity:1;transform:none}
+.gc.listo{transition:none}
 .gc::before{content:"";position:absolute;inset:-1.5px;border-radius:21.5px;z-index:-3;background:conic-gradient(from var(--ang),rgba(255,255,255,.07) 0 60%,var(--c,#ef4444) 80%,#fff 88%,rgba(255,255,255,.07) 95%);animation:gcgira 4s linear infinite;animation-delay:calc(var(--i)*-.6s)}
 .gc::after{content:"";position:absolute;inset:0;border-radius:20px;z-index:-2;background:#111318}
 .gc .fondo{position:absolute;inset:0;border-radius:20px;overflow:hidden;z-index:-1;pointer-events:none}
-.gc .fv{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,var(--c),transparent 60%),radial-gradient(circle at 70% 70%,#7c3aed,transparent 55%);filter:blur(30px);opacity:.45;animation:gcvivo 9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s)}
+.gc .fv{position:absolute;inset:-40%;background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--c) 70%,transparent),transparent 45%),radial-gradient(circle at 70% 70%,rgba(124,58,237,.7),transparent 45%);opacity:.5;animation:gcvivo 9s ease-in-out infinite alternate;animation-delay:calc(var(--i)*-1.3s);will-change:transform}
 .gc .gi{width:56px;height:56px;border-radius:15px;flex:none;display:grid;place-items:center;overflow:hidden;font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 22px rgba(0,0,0,.4);animation:gcflota 3.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.5s)}
 .gc .gi img{width:100%;height:100%;object-fit:cover;display:block}
 .gc .cab{display:flex;flex-direction:column;gap:6px;flex:1}
@@ -434,7 +435,7 @@ function pinta(){gk=0;
  if(gio)gio.disconnect();
  const cs=car.querySelectorAll(".gc:not(.vis)");
  if(!("IntersectionObserver" in window)){cs.forEach(c=>c.classList.add("vis"));return}
- gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,k=+el.style.getPropertyValue("--i");setTimeout(()=>el.classList.add("vis"),(k%4)*110);gio.unobserve(el)}}),{threshold:.12});
+ gio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const el=e.target,k=+el.style.getPropertyValue("--i");setTimeout(()=>{el.classList.add("vis");setTimeout(()=>el.classList.add("listo"),700)},(k%4)*110);gio.unobserve(el)}}),{threshold:.12});
  cs.forEach(c=>gio.observe(c));
 }
 function gflip(run){const car=$("car"),els=[...car.querySelectorAll(".gc")],a=new Map(els.map(el=>[el,el.getBoundingClientRect()]));run();

@@ -385,7 +385,7 @@ const ESC=[
 {nom:'Vinilo',tag:'nueva',ac:'#f97316',ft:'"Space Grotesk"',title:'Pon a girar la página',sub:'Gira el disco con el dedo. Tu nombre va en la etiqueta.',pista:'Arrastra el disco en círculo para rayarlo como DJ',hk:'En el tornamesa',
  music:{bpm:98,pad:.6,arp:1,kick:1,hat:1,bass:1,tipoArp:'triangle'},
  init(){this.a=0;this.w=0;this.arm=0;this.drag=false},
- geo(){const a=avail(),R=Math.min(W*.36,a*.4);return[W/2-R*.12,a/2+10,R]},
+ geo(){const a=avail(),R=Math.min(W*.36,a*.38);return[W/2-R*.12,Math.max(a/2+24,R+58),R]},
  frame(t,dt){g.fillStyle='#120c08';g.fillRect(0,0,W,H);const[cx,cy,R]=this.geo();
   const bg=g.createRadialGradient(cx,cy,R*.5,cx,cy,R*2.6);bg.addColorStop(0,'rgba(249,115,22,.2)');bg.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=bg;g.fillRect(0,0,W,H);
   if(!this.drag){const tw=dentro&&this.arm>.9?3.49:0;this.w+=(tw-this.w)*Math.min(1,dt*1.5);this.a+=this.w*dt}

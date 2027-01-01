@@ -441,12 +441,12 @@ const Musica=(()=>{
  addEventListener("pointerdown",primero,true);
  document.addEventListener("visibilitychange",()=>{if(!act)return;if(document.hidden)act.a.pause();else if(on)act.a.play().catch(()=>{})});
  ui();
- return{precargar,encender(){user=true;rapido=true;removeEventListener("pointerdown",primero,true);if(pref("rf-musica")!=="no"&&!on)set(true)},pausar(){if(on){pausada=true;set(false)}},reanudar(){if(pausada){pausada=false;set(true)}}};
+ return{precargar,encender(){user=true;rapido=true;removeEventListener("pointerdown",primero,true);save("rf-musica","si");if(!on)set(true);else if(act)act.a.play().catch(()=>{})},pausar(){if(on){pausada=true;set(false)}},reanudar(){if(pausada){pausada=false;set(true)}}};
 })();
 
 $("anio").textContent=new Date().getFullYear();
 tabs();pinta();
 </script>
-<script src="bienvenida/bienvenida.js?v=3"></script>
+<script src="bienvenida/bienvenida.js?v=4"></script>
 </body>
 </html>

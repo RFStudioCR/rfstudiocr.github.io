@@ -46,6 +46,14 @@ header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 .mus.on .eq b{animation:eq 1.1s ease-in-out infinite}
 .mus.on .eq b:nth-child(2){animation-delay:-.35s}.mus.on .eq b:nth-child(3){animation-delay:-.7s}
 @keyframes eq{0%,100%{height:4px}50%{height:14px}}
+.mus{height:44px}.mus .t{display:flex;flex-direction:column;line-height:1.2;text-align:left;width:190px;overflow:hidden}
+.mus .t small{font-size:10px;font-weight:600;color:#f87171}
+.mq{overflow:hidden;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mqi{display:inline-block;white-space:nowrap}.mqi b{font-weight:600;padding-right:2.5em}
+.mus.on .mqi{animation:mq 11s linear infinite}
+@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.mus.on .mqi{animation:none}}
+@media(max-width:400px){.wm{letter-spacing:.08em;font-size:15px}.mus .t{width:86px}.mus{padding:0 10px 0 12px;gap:7px}}
 
 /* portada */
 .hero{padding:64px 0 26px}
@@ -161,7 +169,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 #apkd .ios,#ios .ios{max-height:86vh;overflow:auto}
 
 @media(min-width:900px){.car{margin:0;padding:6px 0 14px;scroll-padding:0}.slide{flex-basis:calc((100% - 32px)/3)}}
-@media(max-width:560px){.autorc{flex-direction:column;align-items:flex-start}.hero{padding-top:44px}.arrows{display:none}.mus .t{display:none}.mus{padding:0 12px}}
+@media(max-width:560px){.autorc{flex-direction:column;align-items:flex-start}.hero{padding-top:44px}.arrows{display:none}.mus .t{width:104px}.mus{padding:0 12px 0 14px;gap:9px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.up,.rv{opacity:1;transform:none}}
 .bar{height:66px}header .mark{width:46px;height:46px;border-radius:11px}header .wm{font-size:17px}
 </style>
@@ -172,7 +180,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 <header id="hdr"><div class="wrap bar">
  <a class="logo" href="#"><span class="mark"><svg class="lg" viewBox="0 0 100 100" aria-hidden="true"><path d="M66 20H20v60h60V34" fill="none" stroke="#f4f4f5" stroke-width="3.5"/><path d="M72 20h8v8" fill="none" stroke="#ef4444" stroke-width="3.5"/><path d="M33.501708984375 61.0H36.645263671875V53.013671875H41.318115234375C41.360595703125 53.013671875 41.417236328125 53.013671875 41.459716796875 53.013671875L45.665283203125 61.0H49.205322265625L44.645751953125 52.48974609375C47.279541015625 51.541015625 48.879638671875 49.4169921875 48.879638671875 46.4716796875C48.879638671875 42.43603515625 46.047607421875 39.9013671875 41.530517578125 39.9013671875H33.501708984375ZM36.645263671875 50.33740234375V42.6201171875H41.388916015625C44.107666015625 42.6201171875 45.778564453125 44.0927734375 45.778564453125 46.4716796875C45.778564453125 48.8505859375 44.121826171875 50.33740234375 41.403076171875 50.33740234375ZM54.009033203125 61.0H57.152587890625V51.69677734375H66.937255859375V48.97802734375H57.152587890625V42.66259765625H67.744384765625V39.9013671875H54.009033203125Z" fill="#f4f4f5"/></svg></span><span class="wm">RF<i>STUDIO</i></span></a>
  <span class="sp"></span>
- <button class="mus" id="mus" type="button" aria-pressed="false" aria-label="Música de fondo"><span aria-hidden="true" style="font-size:16px;line-height:1">♪</span><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><span class="t" id="must">Música</span></button>
+ <button class="mus" id="mus" type="button" aria-pressed="false" aria-label="Música de fondo"><span class="eq" aria-hidden="true"><b></b><b></b><b></b></span><span class="t"><small id="mus1">Música</small><span class="mq"><span class="mqi" id="mus2"></span></span></span></button>
 </div></header>
 
 <div class="hero"><div class="wrap">
@@ -375,7 +383,8 @@ addEventListener("scroll",()=>$("hdr").classList.toggle("sc",scrollY>8),{passive
 
 /* ===== Música de fondo: canciones de RF Studio, una tras otra con transición suave ===== */
 const Musica=(()=>{
- const LISTA=["deep-ocean"].map(n=>"musica/"+n+".mp3");
+ const CANC=[["deep-ocean","Dark City"]],AUTOR="Ney Fernández";
+ const LISTA=CANC.map(c=>"musica/"+c[0]+".mp3");
  const VOL=.55,FADE=3;
  let ctx=null,on=false,user=false,ti=0,pausada=false,act=null,timer=0;
  const pref=k=>{try{return localStorage.getItem(k)}catch(e){return null}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
@@ -383,7 +392,7 @@ const Musica=(()=>{
  const pistas=[0,1].map(()=>{const a=new Audio();a.preload="none";a.playsInline=true;a.crossOrigin="anonymous";return{a,g:null}});
  function conectar(p){if(p.g||!ctx)return;try{const s=ctx.createMediaElementSource(p.a);p.g=ctx.createGain();p.g.gain.value=0;s.connect(p.g);p.g.connect(ctx.destination)}catch(e){}}
  function vol(p,v,t){if(p.g){const g=p.g.gain,n=ctx.currentTime;g.cancelScheduledValues(n);g.setValueAtTime(g.value,n);g.linearRampToValueAtTime(v,n+t)}else p.a.volume=v}
- function tocar(i){ti=(i+LISTA.length)%LISTA.length;save("rf-cancion",ti);
+ function tocar(i){ti=(i+LISTA.length)%LISTA.length;save("rf-cancion",ti);ui();
   const p=pistas.find(x=>x!==act)||pistas[0],viejo=act;act=p;conectar(p);
   p.a.src=LISTA[ti];p.a.currentTime=0;if(!p.g)p.a.volume=0;p.a.play().catch(()=>{});vol(p,VOL,FADE);
   if(viejo){vol(viejo,0,FADE);setTimeout(()=>{if(viejo!==act)viejo.a.pause()},FADE*1000+200)}
@@ -394,7 +403,7 @@ const Musica=(()=>{
  function arrancar(){if(!ctx){try{ctx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ctx)ctx.resume();
   if(act&&act.a.src){act.a.play().catch(()=>{});vol(act,VOL,1.2)}else tocar(ti);vigilar()}
  function parar(){if(!act)return;const p=act;vol(p,0,.6);setTimeout(()=>{if(!on)p.a.pause()},700)}
- function ui(){$("mus").classList.toggle("on",on);$("mus").setAttribute("aria-pressed",String(on));$("must").textContent=on?"Música":"Sin música"}
+ function ui(){$("mus").classList.toggle("on",on);$("mus").setAttribute("aria-pressed",String(on));const n=CANC[ti][1]+" · by "+AUTOR;$("mus1").textContent=on?"Ahora suena":"Música";$("mus2").innerHTML=on?"<b>"+n+"</b><b>"+n+"</b>":"<b>Toque para oír</b>";$("mus").setAttribute("aria-label",on?"Ahora suena "+n+". Toque para apagar":"Música apagada. Toque para escuchar "+n)}
  function set(v){on=v;ui();v?arrancar():parar()}
  pistas.forEach(p=>p.a.addEventListener("ended",()=>{if(on&&p===act)tocar(ti+1)}));
  $("mus").addEventListener("click",e=>{e.stopPropagation();user=true;save("rf-musica",on?"no":"si");set(!on)});

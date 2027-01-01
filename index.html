@@ -74,7 +74,9 @@ header.sc{border-color:var(--line);background:rgba(10,11,14,.82)}
 /* filtros con indicador que se desliza */
 .tabs{position:relative;display:inline-flex;gap:2px;margin:30px 0 0;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(20,23,29,.7);max-width:100%;overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs .ind{position:absolute;top:4px;bottom:4px;left:0;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease);z-index:0}
+.tabs .ind{position:absolute;top:0;left:0;border-radius:999px;background:var(--ink);transition:transform .45s var(--ease),width .45s var(--ease),height .45s var(--ease);z-index:0}
+@media (max-width:700px){.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;border-radius:22px;overflow:visible;width:100%}.tabs .tab{padding:9px 14px}}
+@media (max-width:400px){.tabs .tab{padding:9px 9px;font-size:14px}}
 .tab{position:relative;z-index:1;border:0;background:none;color:var(--mut);font:600 14.5px Inter,sans-serif;padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .35s}
 .tab[aria-pressed=true]{color:var(--bg)}
 
@@ -392,8 +394,8 @@ function tabs(){
  $("tabs").innerHTML='<span class="ind" id="ind"></span>'+TIPOS.map(([v,t])=>`<button class="tab" data-v="${v}" aria-pressed="${v===filtro}">${t}</button>`).join("");
  requestAnimationFrame(moveInd);
 }
-function moveInd(){const b=$("tabs").querySelector('[aria-pressed=true]');if(!b)return;const i=$("ind");i.style.width=b.offsetWidth+"px";i.style.transform=`translateX(${b.offsetLeft}px)`}
-function setTab(v){filtro=v;$("tabs").querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.v===v));if(b.dataset.v===v)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});moveInd();pinta()}
+function moveInd(){const b=$("tabs").querySelector('[aria-pressed=true]');if(!b)return;const i=$("ind");i.style.width=b.offsetWidth+"px";i.style.height=b.offsetHeight+"px";i.style.transform=`translate(${b.offsetLeft}px,${b.offsetTop}px)`}
+function setTab(v){filtro=v;$("tabs").querySelectorAll(".tab").forEach(b=>{b.setAttribute("aria-pressed",String(b.dataset.v===v));if(b.dataset.v===v&&b.parentNode.scrollWidth>b.parentNode.clientWidth+2)b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"})});moveInd();pinta()}
 
 function cardApp(a){const i=APPS.indexOf(a);return `<div class="slide"><article class="card">
  <div class="top"><img class="ico" src="${esc(a.icono)}" alt="" width="62" height="62"><div><p class="name">${esc(a.nombre)}</p><p class="meta">${esc(a.sub)} · v${esc(a.version)}</p><p class="autor">Por <span class="nw">Roney Fernández Arróliga</span></p></div></div>

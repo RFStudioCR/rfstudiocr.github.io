@@ -182,7 +182,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 /* ===== Catálogo en cuadrícula por categorías ===== */
 .gcat{display:flex;flex-direction:column;gap:6px}
 .grupo{padding:0}
-@media (max-width:700px){.gg>.gc:only-child:not(.big){grid-column:1/-1;justify-self:center;width:calc(50% - 6px)}.gg>.gc.pronto:only-child{min-height:250px}}
+
 .gt{font-size:19px;font-weight:700;margin:18px 0 10px;letter-spacing:-.01em}
 .grupo:first-child .gt{margin-top:0}
 .gg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
@@ -197,10 +197,8 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gc .gi.gi-logo{border-radius:50%!important;background:none;box-shadow:0 10px 22px rgba(0,0,0,.45)}.gc .gi.gi-logo img{object-fit:contain}
 .gc .gi.gi-pd{background:none;box-shadow:0 0 0 1px #2a2e36,0 10px 22px rgba(0,0,0,.45)}.gc .gi.gi-pd img{width:100%;height:100%;border-radius:inherit}
 .gc .cab{display:flex;flex-direction:column;gap:6px;flex:1}
-.gc .cab b{font-size:16px;line-height:1.25;min-height:2.5em;display:block}
-.gc.big .cab b{min-height:0}
-.gc .cab .s{font-size:13px;color:#e4e4e7;line-height:1.35;min-height:2.7em}
-.gc.big .cab .s{min-height:0}
+.gc .cab b{font-size:16px;line-height:1.25;display:block}
+.gc .cab .s{font-size:13px;color:#e4e4e7;line-height:1.35}
 .gtags{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
 .gtag{font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.35);color:#e4e4e7;white-space:nowrap}
 .gc .mas{display:none}
@@ -215,7 +213,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 .gc .mas .acts{display:flex;flex-direction:column;gap:8px}
 .gc .cerrar{position:absolute;right:10px;top:10px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.4);color:#fff;font-size:20px;display:none;cursor:pointer}
 .gc.big .cerrar{display:block}
-.gc.pronto{cursor:default;border:1px dashed #3f3f46;border-radius:20px;color:var(--mut);justify-content:center;align-items:center;text-align:center}
+.gc.pronto{cursor:default;border:1px dashed #3f3f46;border-radius:20px;color:var(--mut);justify-content:center;align-items:flex-start;text-align:left}
 .gc.pronto::after{display:none}
 .gc.pronto b{color:var(--ink)}
 @keyframes gcvivo{0%{transform:translate(-10%,-6%) rotate(0deg)}100%{transform:translate(10%,8%) rotate(50deg)}}

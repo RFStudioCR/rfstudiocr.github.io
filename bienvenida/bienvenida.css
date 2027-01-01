@@ -53,6 +53,9 @@
 #bv .cl2{position:absolute;right:20px;top:50%;width:92px!important;height:92px!important;transform:translateY(-50%);color:#fff}
 @media (prefers-reduced-motion: reduce){#bv .logo path,#bv .hola,#bv .sac{animation:none}{scroll-behavior:auto}}
 
+#bv .vuelta{margin:0;font-size:15px;color:#f4f4f5;text-shadow:0 1px 10px #000}#bv .vuelta b{color:var(--ac)}
+#bv .vuelta button{background:none;border:0;color:#a1a1aa;text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:8px 4px}
+#bv form.conocido input,#bv form.conocido label{display:none}#bv form.conocido .entrar{flex:1}
 #bv{position:fixed;inset:0;z-index:9999;display:none;background:#07070a;color:#f4f4f5;font:16px/1.5 Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;text-align:left}
 html.bv-on #bv{display:block}
 html.bv-on,html.bv-on body{overflow:hidden}

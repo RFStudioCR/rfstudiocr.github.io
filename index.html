@@ -12,8 +12,8 @@
 <link rel="icon" href="img/logo.svg" type="image/svg+xml"><link rel="icon" href="img/rf-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="img/rf-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<script>try{if(!sessionStorage.getItem("rf-bv")&&!/[?&]sinbienvenida/.test(location.search))document.documentElement.classList.add("bv-on")}catch(e){}</script>
-<link rel="stylesheet" href="bienvenida/bienvenida.css?v=2">
+<script>try{if(!/[?&]sinbienvenida/.test(location.search))document.documentElement.classList.add("bv-on")}catch(e){}</script>
+<link rel="stylesheet" href="bienvenida/bienvenida.css?v=3">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Pacifico&family=Special+Elite&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0a0b0e;--card:#14171d;--line:#23272f;--ink:#f4f4f5;--mut:#8b929c;--red:#ef4444;--red2:#b91c1c;--ease:cubic-bezier(.22,1,.36,1)}
@@ -186,6 +186,7 @@ dialog[open]::backdrop{animation:fade .4s ease}
 <p class="pista" id="bv-pista"></p>
 <section class="panel" id="bv-pan">
 <div class="marca" id="bv-marca"><span class="lg"></span>RF STUDIO</div>
+<p class="vuelta" id="bv-vuelta" hidden>Hola de nuevo, <b id="bv-vn"></b> <button type="button" id="bv-otro">¿No eres tú?</button></p>
 <h1 id="bv-t1">Hola.</h1>
 <p id="bv-t2">Antes de pasar, ¿cómo te llamas?</p>
 <form id="bv-fm" autocomplete="off">
@@ -446,6 +447,6 @@ const Musica=(()=>{
 $("anio").textContent=new Date().getFullYear();
 tabs();pinta();
 </script>
-<script src="bienvenida/bienvenida.js?v=2"></script>
+<script src="bienvenida/bienvenida.js?v=3"></script>
 </body>
 </html>

@@ -538,17 +538,19 @@ function loop(now){if(!vivo)return;const dt=Math.min(.05,(now-last)/1000);last=n
 const ls={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 /* Registro de visitas */
 const BV={TOPIC:'rfstudio-visitas-k7q2m9x4',FORM:'',ENTRY:''};
-function registrar(n,esc){const disp=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computadora';
- try{fetch('https://ntfy.sh/'+BV.TOPIC,{method:'POST',mode:'no-cors',keepalive:true,body:'Entró: '+n+' · '+disp+' · pantalla '+esc}).catch(()=>{})}catch(e){}
+function registrar(n,esc,vuelve){const disp=/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)?'celular':'computadora';
+ try{fetch('https://ntfy.sh/'+BV.TOPIC,{method:'POST',mode:'no-cors',keepalive:true,body:(vuelve?'Volvió: ':'Entró: ')+n+' · '+disp+' · pantalla '+esc}).catch(()=>{})}catch(e){}
  if(BV.FORM&&BV.ENTRY){try{const f=new URLSearchParams();f.set(BV.ENTRY,n);fetch(BV.FORM,{method:'POST',mode:'no-cors',keepalive:true,body:f}).catch(()=>{})}catch(e){}}}
 let cerrando=false,tCierre=0;
-function bvEntro(n,esc,d){ls.set('rf-bv-n',n);try{sessionStorage.setItem('rf-bv','1')}catch(e){}
+function bvEntro(n,esc,d){const vuelve=ls.get('rf-bv-n')===n;ls.set('rf-bv-n',n);
  try{if(window.Musica&&Musica.encender)Musica.encender();else if(typeof Musica!=='undefined')Musica.encender()}catch(e){}
- registrar(n,esc);tCierre=setTimeout(bvCerrar,(d+2.6)*1000)}
+ registrar(n,esc,vuelve);tCierre=setTimeout(bvCerrar,(d+2.6)*1000)}
 function bvCerrar(){if(cerrando)return;cerrando=true;clearTimeout(tCierre);const el=document.getElementById('bv');el.classList.add('bv-out');
  setTimeout(()=>{vivo=false;if(S&&S.salir)S.salir();document.documentElement.classList.remove('bv-on');el.remove();setTimeout(()=>{try{A.c&&A.c.close()}catch(e){}},2500)},700)}
 function start(){const k=parseInt(ls.get('rf-bv-i'),10),i=isNaN(k)?Math.floor(Math.random()*ESC.length):(k+1)%ESC.length;ls.set('rf-bv-i',i);
- nombre=inp.value=ls.get('rf-bv-n')||'';try{Musica.precargar()}catch(e){}tam();activar(i);requestAnimationFrame(loop);
+ nombre=inp.value=ls.get('rf-bv-n')||'';try{Musica.precargar()}catch(e){}tam();activar(i);
+ if(nombre){$('fm').classList.add('conocido');$('vn').textContent=nombre;$('vuelta').hidden=false;if(/llamas|Escribe tu nombre/.test(S.sub))$('t2').textContent=S.sub.replace(/Antes de pasar, ¿cómo te llamas\?/,'Toca ENTRAR para pasar.').replace(/Escribe tu nombre y toca el cielo\./,'Toca el cielo y luego ENTRAR.');
+  $('otro').onclick=()=>{$('fm').classList.remove('conocido');$('vuelta').hidden=true;nombre=inp.value='';if(S.tipo)S.tipo('');if(S.init)S.init();inp.focus()}}requestAnimationFrame(loop);
  if(document.fonts)Promise.all(['20px Pacifico','20px "Special Elite"','700 20px "Space Grotesk"'].map(f=>document.fonts.load(f).catch(()=>{}))).then(()=>{if(S.resize)S.resize()})}
 if(document.documentElement.classList.contains('bv-on'))start();else{const el=document.getElementById('bv');if(el)el.remove()}
 
